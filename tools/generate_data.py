@@ -137,7 +137,7 @@ def zapisz(conn: pyodbc.Connection, wiersze: list[dict]) -> None:
 
 
 def main() -> None:
-    random.seed(42)  # powtarzalność między uruchomieniami
+    random.seed(42)
 
     conn = connect()
     try:
