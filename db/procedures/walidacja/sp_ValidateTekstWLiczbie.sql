@@ -44,5 +44,3 @@ WHERE ' + QUOTENAME(@kolumna) + N' IS NOT NULL
     VALUES (@regula_id, @liczba_bledow, N'Kolumna ' + @kolumna + N' w tabeli ' + @tabela + N' zawiera tekst niekonwertowalny na liczbę');
 END
 GO
-
-wąż = pygame.draw.rect(ekran, (0, 255, 0), [waz_x, waz_y, ROZMIAR_BLOKU, ROZMIAR_BLOKU])
