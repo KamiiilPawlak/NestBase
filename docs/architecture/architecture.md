@@ -64,18 +64,24 @@ NestBase/
 │   │   └── V001__initial_schema.sql     # wszystkie 15 tabel Poziomu 1, jedną migracją
 │   ├── rollback/
 │   │   └── R001__schema_poziom1.sql
+│   ├── queries/                # zapytania raportowe/walidacyjne, Faza D
+│   │   ├── 01_raportowe.sql
+│   │   └── 02_walidacyjne.sql
+│   ├── procedures/
+│   │   ├── walidacja/          # sp_Validate* (4 typy reguł) + sp_RunValidation (runner)
+│   │   └── korekta/            # sp_CorrectMaterialCena — wzorzec SELECT→BEGIN TRAN→UPDATE OUTPUT→COMMIT/ROLLBACK
+│   ├── views/
+│   │   └── vw_RaportBledowWalidacji.sql
 │   └── tests/                 # puste — tSQLt, Faza E
 ├── tools/                      # uv project — warstwa pomocnicza Python
 │   ├── pyproject.toml          # zależności: pyodbc, pandas, faker, openpyxl, fpdf2 + dev: black/ruff/pytest/pre-commit
 │   ├── uv.lock
 │   └── check_sql_naming.py     # hook pre-commit: konwencja nazw ograniczeń SQL
 ├── reports/                     # puste — Faza D/E (baseline/samples jako podkatalogi, gdy dojdą pierwsze raporty)
-├── sql/                          # materiały własne do nauki SQL, poza publicznym repo (.gitignore)
-└── .github/
-    └── workflows/                # puste — szkielet CI w Fazie C/F
+└── sql/                          # materiały własne do nauki SQL, poza publicznym repo (.gitignore)
 ```
 
-`tools/generate_data.py`, `run_validation.py`, `export_files.py`, `db.py` (wspólne połączenie `pyodbc`) są **planowane**, nie istnieją jeszcze — pierwszy krok to `generate_data.py`, patrz [`ROADMAP.md`](../ROADMAP.md) Faza D i `sql/nauka/03-generator-danych-testowych.md`. Podobnie `db/procedures/` i `db/views/` jeszcze nie istnieją — założy je pierwsza procedura/widok w Fazie D.
+`run_validation.py`, `export_files.py`, `db.py` (wspólne połączenie `pyodbc`) są **planowane**, nie istnieją jeszcze; `generate_data.py` już gotowy, patrz [`ROADMAP.md`](../ROADMAP.md) Faza D i `sql/nauka/03-generator-danych-testowych.md`. `db/procedures/walidacja/` i `db/views/` już istnieją (sql/nauka/09–14, 19).
 
 ### Uzasadnienie decyzji
 
@@ -92,9 +98,9 @@ NestBase/
 | Ograniczenie     | prefiks `PK_`/`FK_`/`CK_`/`UQ_`/`DF_`     | `PK_klienci`, `FK_zamowienia_klienta`    | stosowane w `V001`, sprawdzane hookiem `sql-naming-convention` |
 | Kolumna PK       | `id`                                      | `zamowienia.id`                          | stosowane                                                      |
 | Kolumna FK       | `<tabela_w_liczbie_pojedynczej>_id`       | `klient_id`, `material_id`               | stosowane                                                      |
-| Procedura        | `sp_<Czasownik><Rzeczownik>`              | `sp_RunValidation`, `sp_ApplyCorrection` | planowane — brak procedur jeszcze                              |
+| Procedura        | `sp_<Czasownik><Rzeczownik>`              | `sp_RunValidation`, `sp_CorrectMaterialCena` | stosowane (`db/procedures/walidacja/`, `db/procedures/korekta/`) |
 | Funkcja skalarna | `fn_<Nazwa>`                              | `fn_PowierzchniaCzesci`                  | planowane                                                      |
-| Widok            | `vw_<Nazwa>`                              | `vw_RaportWykorzystaniaArkusza`          | planowane                                                      |
+| Widok            | `vw_<Nazwa>`                              | `vw_RaportBledowWalidacji`               | stosowane (`db/views/`)                                        |
 | Test tSQLt       | klasa testowa = nazwa testowanego obiektu | `test_fn_PowierzchniaCzesci`             | planowane                                                      |
 | Plik migracji    | `V<NNN>__<opis_snake_case>.sql`           | `V001__initial_schema.sql`               | stosowane                                                      |
 
