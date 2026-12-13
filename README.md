@@ -16,7 +16,6 @@ Pełny cel, zasady i zakres: [`docs/plan/description.md`](docs/plan/description.
 | Migracje           | ręczne numerowane skrypty `.sql` (`db/migrations/`)                                             |
 | Testy bazy         | tSQLt                                                                                           |
 | Warstwa pomocnicza | Python 3.12 + `uv` (`tools/`) — generator danych, eksport plików/raportów, nie logika biznesowa |
-| CI/CD              | GitHub Actions                                                                                  |
 
 Pełne uzasadnienie wyboru: [`docs/architecture/stack.md`](docs/architecture/stack.md).
 
@@ -92,10 +91,6 @@ Wszystkie obiekty żyją w jednym schemacie `dbo`, bez prefiksów w nazwach — 
 ## Testy
 
 Testy jednostkowe T-SQL w **tSQLt** (`db/tests/`, min. 15 testów z przypadkami brzegowymi)
-
-## CI/CD
-
-Szkielet GitHub Actions (checkout → kontener SQL Server → migracje → `tSQLt.RunAll`)
 
 ## Metoda pracy
 
